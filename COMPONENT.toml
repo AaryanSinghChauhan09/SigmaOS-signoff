@@ -3,7 +3,7 @@ name = "SigmaOS-signoff"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS signoff component — Arch Linux package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)"
+description = "SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)"
 upstream = ["https://github.com/archlinux/arch-signoff"]
 
 [contract]
@@ -13,4 +13,4 @@ depends_on = []
 [maturity]
 status = "Implemented"
 test_evidence = "cargo test: 19 integration tests pass (status resolution, filtering, formatting, pacman desc parsing, ArchWeb JSON v2)"
-next_milestone = "Live ArchWeb verification against archlinux.org"
+next_milestone = "Live ArchWeb verification against mirror.sigmaos.org"

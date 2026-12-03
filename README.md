@@ -1,6 +1,6 @@
 # SigmaOS-signoff
 
-SigmaOS signoff component (Arch Linux inspired)
+SigmaOS signoff component (SigmaOS inspired)
 
 - **Category:** Messaging
 - **Engine:** messaging

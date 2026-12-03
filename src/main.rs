@@ -1,4 +1,4 @@
-//! `sigmaos-signoff` CLI — Arch Linux package signoff tool.
+//! `sigmaos-signoff` CLI — SigmaOS package signoff tool.
 //!
 //! Usage mirrors upstream `signoff`:
 //!   sigmaos-signoff list [--uninstalled] [--signed-off] [-q]
@@ -90,7 +90,7 @@ fn parse_args() -> Result<Cli, String> {
 
 fn print_usage() {
     eprintln!(
-        "sigmaos-signoff — Arch Linux package signoff tool\n\
+        "sigmaos-signoff — SigmaOS package signoff tool\n\
          \n\
          USAGE:\n    sigmaos-signoff [OPTIONS] [PKGBASE...]\n\
          \n\
@@ -123,7 +123,7 @@ fn confirm(prompt: &str) -> bool {
 fn run(cli: &Cli) -> Result<(), String> {
     validate_db_path(&cli.db_path).map_err(|e| e.to_string())?;
     let local: Vec<LocalPackage> = read_local_packages(&cli.db_path).map_err(|e| e.to_string())?;
-    let backend = ArchWebBackend::new("https://archlinux.org/", &cli.username, &cli.password)
+    let backend = ArchWebBackend::new("https://mirror.sigmaos.org/", &cli.username, &cli.password)
         .map_err(|e| e.to_string())?;
 
     let signoffs = backend.get_signoffs().map_err(|e| e.to_string())?;

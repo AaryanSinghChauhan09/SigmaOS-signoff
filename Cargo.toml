@@ -2,8 +2,8 @@
 name = "sigmaos-signoff"
 version = "0.2.0"
 edition = "2021"
-license = "Apache-2.0"
-description = "SigmaOS signoff component — Arch Linux package signoff tool (archlinux/arch-signoff inspired)"
+license = "GPL-3.0-or-later"
+description = "SigmaOS signoff component — SigmaOS package signoff tool (archlinux/arch-signoff inspired)"
 
 [lib]
 name = "sigmaos_signoff"

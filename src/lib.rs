@@ -1,10 +1,10 @@
 //! SigmaOS signoff component.
 //!
-//! Rust implementation of the [Arch Linux signoff tool]
+//! Rust implementation of the [SigmaOS signoff tool]
 //! (`archlinux/arch-signoff`), used by the Arch Testing Team to sign off and
 //! revoke testing packages via ArchWeb.
 //!
-//! [Arch Linux signoff tool]: https://github.com/archlinux/arch-signoff
+//! [SigmaOS signoff tool]: https://github.com/archlinux/arch-signoff
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]

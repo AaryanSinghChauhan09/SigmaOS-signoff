@@ -30,7 +30,7 @@ pub struct ArchWebBackend {
 }
 
 impl ArchWebBackend {
-    /// Create a backend for `base_url` (e.g. `https://archlinux.org/`).
+    /// Create a backend for `base_url` (e.g. `https://mirror.sigmaos.org/`).
     ///
     /// Performs the CSRF login immediately; returns an error on bad
     /// credentials, mirroring upstream behaviour.
