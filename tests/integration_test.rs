@@ -1,9 +1,9 @@
 //! Integration tests for the SigmaOS signoff component.
 
 use sigmaos_signoff::{
-    LocalPackage, Options, Signoff, SignoffBackend, SignoffError, SignoffGroup, SignoffPackage,
-    SignoffStatus, filter_signoffs, find_by_pkgbase, format_signoff, format_signoff_user,
-    known_bad_warning, list_signoffs, outdated_warning, read_local_packages, signoff_status,
+    filter_signoffs, find_by_pkgbase, format_signoff, format_signoff_user, known_bad_warning,
+    list_signoffs, outdated_warning, read_local_packages, signoff_status, LocalPackage, Options,
+    Signoff, SignoffBackend, SignoffError, SignoffGroup, SignoffPackage, SignoffStatus,
 };
 
 fn pkgbase(name: &str) -> SignoffPackage {
@@ -47,45 +47,48 @@ fn test_signoff_status_none_without_records() {
 #[test]
 fn test_signoff_status_signed_off() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
     assert_eq!(signoff_status(&p, "alice"), SignoffStatus::SignedOff);
 }
 
 #[test]
 fn test_signoff_status_revoked_wins_when_latest() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
-    p.signoffs.push(signoff("alice", "2026-02-01T00:00:00", true));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-02-01T00:00:00", true));
     assert_eq!(signoff_status(&p, "alice"), SignoffStatus::Revoked);
 }
 
 #[test]
 fn test_signoff_status_ignores_other_users() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("bob", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("bob", "2026-01-01T00:00:00", false));
     assert_eq!(signoff_status(&p, "alice"), SignoffStatus::None);
 }
 
 #[test]
 fn test_filter_excludes_signed_off_by_default() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
     let l = local("foo", "1.0-1");
     let opts = Options {
         username: "alice".into(),
         ..Default::default()
     };
-    let out = filter_signoffs(
-        vec![(&p, Some(&l))].into_iter(),
-        &opts,
-    );
+    let out = filter_signoffs(vec![(&p, Some(&l))].into_iter(), &opts);
     assert!(out.is_empty());
 }
 
 #[test]
 fn test_filter_includes_signed_off_when_flagged() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
     let l = local("foo", "1.0-1");
     let opts = Options {
         username: "alice".into(),
@@ -107,7 +110,8 @@ fn test_filter_excludes_uninstalled_by_default() {
 #[test]
 fn test_explicit_packages_override_filters() {
     let mut p = pkgbase("foo");
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
     let opts = Options {
         username: "alice".into(),
         packages: vec!["foo".into()],
@@ -144,7 +148,8 @@ fn test_format_signoff_user_revoked_suffix() {
 fn test_format_signoff_long_contains_attrs() {
     let mut p = pkgbase("foo");
     p.pkgnames = vec!["foo".into(), "foo-lib".into()];
-    p.signoffs.push(signoff("alice", "2026-01-01T00:00:00", false));
+    p.signoffs
+        .push(signoff("alice", "2026-01-01T00:00:00", false));
     let l = local("foo", "1.0-1");
     let opts = Options {
         username: "alice".into(),

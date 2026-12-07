@@ -17,11 +17,9 @@ pub mod session;
 
 pub use error::SignoffError;
 pub use localdb::{find_by_pkgbase, list_signoffs, read_local_packages, validate_db_path};
-pub use model::{
-    LocalPackage, Signoff, SignoffGroup, SignoffPackage, SignoffStatus,
-};
+pub use model::{LocalPackage, Signoff, SignoffGroup, SignoffPackage, SignoffStatus};
 pub use ops::{
-    Options, filter_signoffs, format_signoff, format_signoff_long, format_signoff_short,
-    format_signoff_user, known_bad_warning, outdated_warning, signoff_status,
+    filter_signoffs, format_signoff, format_signoff_long, format_signoff_short,
+    format_signoff_user, known_bad_warning, outdated_warning, signoff_status, Options,
 };
 pub use session::{ArchWebBackend, SignoffBackend};

@@ -137,9 +137,8 @@ impl SignoffBackend for ArchWebBackend {
             .map_err(|e| SignoffError::Http(e.to_string()))?
             .bytes()
             .map_err(|e| SignoffError::Http(e.to_string()))?;
-        let group = SignoffGroup::from_json(&body).map_err(|e| {
-            SignoffError::Parse(format!("invalid signoffs JSON: {e}"))
-        })?;
+        let group = SignoffGroup::from_json(&body)
+            .map_err(|e| SignoffError::Parse(format!("invalid signoffs JSON: {e}")))?;
         Ok(group.signoff_groups)
     }
 

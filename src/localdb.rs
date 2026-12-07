@@ -15,9 +15,8 @@ use crate::{error::SignoffError, model::LocalPackage};
 /// `<db_path>/local`.
 pub fn read_local_packages(db_path: &Path) -> Result<Vec<LocalPackage>, SignoffError> {
     let local_dir = db_path.join("local");
-    let entries = std::fs::read_dir(&local_dir).map_err(|e| {
-        SignoffError::Alpm(format!("cannot read {}: {e}", local_dir.display()))
-    })?;
+    let entries = std::fs::read_dir(&local_dir)
+        .map_err(|e| SignoffError::Alpm(format!("cannot read {}: {e}", local_dir.display())))?;
 
     let mut packages = Vec::new();
     for entry in entries {

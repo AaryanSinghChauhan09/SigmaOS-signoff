@@ -44,11 +44,8 @@ pub fn filter_signoffs<'a>(
     signoffs: impl Iterator<Item = (&'a SignoffPackage, Option<&'a LocalPackage>)>,
     options: &Options,
 ) -> Vec<(&'a SignoffPackage, Option<&'a LocalPackage>)> {
-    let wanted: std::collections::HashSet<&str> = options
-        .packages
-        .iter()
-        .map(String::as_str)
-        .collect();
+    let wanted: std::collections::HashSet<&str> =
+        options.packages.iter().map(String::as_str).collect();
     let mut out = Vec::new();
     for (pkg, local) in signoffs {
         if !wanted.is_empty() {
@@ -137,7 +134,11 @@ fn attr(name: &str, value: impl std::fmt::Display) -> String {
 }
 
 /// Format a package in pacman -Qi style.
-pub fn format_signoff_long(pkg: &SignoffPackage, local: Option<&LocalPackage>, options: &Options) -> String {
+pub fn format_signoff_long(
+    pkg: &SignoffPackage,
+    local: Option<&LocalPackage>,
+    options: &Options,
+) -> String {
     let mut attrs = Vec::new();
     if pkg.pkgnames.len() > 1 {
         attrs.push(attr("Package base", &pkg.pkgbase));
@@ -154,10 +155,7 @@ pub fn format_signoff_long(pkg: &SignoffPackage, local: Option<&LocalPackage>, o
     }
     attrs.push(attr("Last updated", &pkg.last_update));
     attrs.push(attr("Packager", &pkg.packager));
-    attrs.push(attr(
-        "Comments",
-        pkg.comments.as_deref().unwrap_or("None"),
-    ));
+    attrs.push(attr("Comments", pkg.comments.as_deref().unwrap_or("None")));
     let signoffs: Vec<String> = pkg.signoffs.iter().map(format_signoff_user).collect();
     attrs.push(attr("Signoffs", signoffs.join(", ")));
     let signed_off = match signoff_status(pkg, &options.username) {

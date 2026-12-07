@@ -11,9 +11,9 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use sigmaos_signoff::{
-    ArchWebBackend, LocalPackage, Options, SignoffBackend, SignoffStatus, filter_signoffs,
-    format_signoff, known_bad_warning, list_signoffs, outdated_warning, read_local_packages,
-    signoff_status, validate_db_path,
+    filter_signoffs, format_signoff, known_bad_warning, list_signoffs, outdated_warning,
+    read_local_packages, signoff_status, validate_db_path, ArchWebBackend, LocalPackage, Options,
+    SignoffBackend, SignoffStatus,
 };
 
 struct Cli {
@@ -72,7 +72,12 @@ fn parse_args() -> Result<Cli, String> {
     }
 
     if action.is_empty() {
-        action = if packages.is_empty() { "list" } else { "signoff" }.into();
+        action = if packages.is_empty() {
+            "list"
+        } else {
+            "signoff"
+        }
+        .into();
     }
     Ok(Cli {
         action,
@@ -158,8 +163,8 @@ fn run(cli: &Cli) -> Result<(), String> {
         "signoff" | "revoke" | "interactive" => {
             let revoke_mode = cli.action == "revoke";
             for (pkg, local_pkg) in &filtered {
-                let local_pkg = (*local_pkg)
-                    .ok_or_else(|| format!("{} package not installed", pkg.pkgbase))?;
+                let local_pkg =
+                    (*local_pkg).ok_or_else(|| format!("{} package not installed", pkg.pkgbase))?;
                 if let Some(w) = outdated_warning(pkg, local_pkg) {
                     eprintln!("{w}");
                 }
@@ -205,10 +210,12 @@ fn run(cli: &Cli) -> Result<(), String> {
                     println!();
                 }
             } else {
-                let verb = if revoke_mode { "Revoke sign-off for" } else { "Sign off" };
-                if !cli.noconfirm
-                    && !confirm(&format!("{} {}?", verb, pkgbases.join(" ")))
-                {
+                let verb = if revoke_mode {
+                    "Revoke sign-off for"
+                } else {
+                    "Sign off"
+                };
+                if !cli.noconfirm && !confirm(&format!("{} {}?", verb, pkgbases.join(" "))) {
                     return Ok(());
                 }
                 for (pkg, _) in &filtered {
@@ -255,4 +262,3 @@ fn main() -> ExitCode {
         }
     }
 }
-
