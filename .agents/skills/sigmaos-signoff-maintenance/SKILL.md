@@ -1,6 +1,6 @@
 ---
 name: sigmaos-signoff-maintenance
-description: Maintain SigmaOS-signoff (system): SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)
+description: "Maintain SigmaOS-signoff (system): SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)"
 ---
 
 # SigmaOS-signoff Maintenance & Parity Skill
