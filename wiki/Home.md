@@ -1,6 +1,6 @@
 # SigmaOS-signoff
 
-SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)
+Local pacman database reader.
 
 ## Overview
 
