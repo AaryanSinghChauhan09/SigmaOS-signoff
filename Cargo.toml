@@ -3,7 +3,7 @@ name = "sigmaos-signoff"
 version = "0.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS signoff component — SigmaOS package signoff tool (archlinux/arch-signoff inspired)"
+description = "Local pacman database reader"
 
 [lib]
 name = "sigmaos_signoff"
