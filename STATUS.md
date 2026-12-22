@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF session, pacman localdb matching, and list/signoff/revoke/interactive CLI (archlinux/arch-signoff inspired)
+- **Description:** Local pacman database reader
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-signoff` · Version `0.1.0` · Kind `messaging` · Category `Messaging`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
