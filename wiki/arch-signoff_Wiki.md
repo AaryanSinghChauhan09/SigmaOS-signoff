@@ -4,7 +4,7 @@ SigmaOS signoff component — SigmaOS package signoff tool with ArchWeb CSRF ses
 
 ## Component contract
 
-- **Provides:** signoff-cli, signoff-archweb-session, pacman-localdb
+- **Provides:** `signoff-cli`, `signoff-archweb-session`, `pacman-localdb`
 - **Maturity:** Implemented
 - **Language:** rust
 
