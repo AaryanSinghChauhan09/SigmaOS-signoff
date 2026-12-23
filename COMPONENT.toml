@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Local pacman database reader"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/archlinux/arch-signoff"]
 
 [contract]
